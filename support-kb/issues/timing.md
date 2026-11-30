@@ -16,7 +16,7 @@ These reports describe timing observations that the month/day parser explanation
 
 ## Count method
 
-Select the five IDs in `src/lib/data/desk-notes.json` from the report export after deduplicating by report ID and filtering mergedInto === 4471. Assign these five reports only to this investigation.
+Select the five IDs in `src/lib/data/desk-notes.json` from the report export after deduplicating by report ID and filtering mergedInto === 4471. The exported desk view also retains them in its parser count. This investigation overlaps that classification; do not add its count to the other ticket counts.
 
 The original classifier places these under parser using only tenant and channel. Its output cannot override conflicting body evidence.
 

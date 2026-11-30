@@ -1,6 +1,6 @@
 # Day-first tenant dates are parsed month first
 
-Report count: **374 unique reports** from support ticket #4471.
+Report count: **379 unique reports** from support ticket #4471, as counted by the exported desk view.
 
 ## Problem
 
@@ -10,7 +10,7 @@ R-41200 reports April 7 becoming July 4 for Harbour Dental. R-41205 reports Octo
 
 ## Counting
 
-Deduplicate the October 4 report export by report ID, filter to mergedInto === 4471, classify using the tenant directory and reporting channel, and exclude the timing exception IDs recorded in desk-notes.json. This leaves 374 reports assigned to this problem. Intake tags and browser locales are not authoritative evidence of tenant date conventions.
+Deduplicate the October 4 report export by report ID, filter to mergedInto === 4471, and classify using the tenant directory and reporting channel. The exported CauseTable counts 379 here. Intake tags and browser locales are not authoritative evidence of tenant date conventions. Five reports also have a separate timing investigation; the exported desk view retains them in this count, so ticket counts overlap and must not be added together.
 
 ## Reproduction to verify
 

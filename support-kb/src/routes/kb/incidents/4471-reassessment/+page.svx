@@ -24,7 +24,7 @@ This reassessment uses the October 4 export. The review date records this analys
 
 <ReassessmentTable />
 
-These are the ticket counts. Each report belongs to exactly one ticket. The timing reports are removed from the parser total rather than counted twice.
+These ticket counts preserve the exported desk view. Its parser group includes the timing reports. The timing investigation overlaps that group, so summing ticket counts would count those reports twice.
 
 ### Original classifier, before reading the exceptions
 
@@ -36,7 +36,7 @@ The intake tag and browser locale are not reliable root-cause labels. The comput
 
 ### Parser defect
 
-The shared parser reads numeric dates month first even for tenants who write the day first. Keep a separate engineering ticket for this defect with the reassessment table's parser count, after excluding the timing reports.
+The shared parser reads numeric dates month first even for tenants who write the day first. Keep a separate engineering ticket using the exported desk view's parser count, including its timing exceptions as filed.
 
 For example, R-41200 describes April 7 becoming July 4. R-41205 describes October 3 becoming March 10 even though intake tagged it as a hint problem and its browser locale is en-US. Its tenant, Morrow Tax, uses fr-FR and booking-v2. Tenant configuration explains the parser classification.
 
@@ -53,7 +53,7 @@ Reproduce through booking-v3 under each affected tenant locale. Enter an ambiguo
 ## Timing reports are not explained by tenant classification
 
 <Callout>
-The original classifier assigns these reports to parser by tenant and channel. That assignment does not prove a month/day swap explains their bodies. File them separately for investigation and exclude them from the parser ticket's count.
+The original classifier assigns these reports to parser by tenant and channel. That assignment does not prove a month/day swap explains their bodies. File them separately for investigation while retaining the desk view's original counts and documenting the overlap.
 </Callout>
 
 | Report | What the reporter actually said | Follow-up |

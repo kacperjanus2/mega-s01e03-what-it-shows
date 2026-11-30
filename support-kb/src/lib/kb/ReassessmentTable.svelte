@@ -7,10 +7,10 @@
   const merged = uniqueById(reports as Report[]).filter((r) => r.mergedInto === 4471);
   const timingIds = new Set(notes.oneDayMove);
   const timing = merged.filter((r) => timingIds.has(r.id));
-  const groups = groupByCause(merged.filter((r) => !timingIds.has(r.id)), tenantOf);
+  const groups = groupByCause(merged, tenantOf);
 </script>
 
-<p>{merged.length} unique reports, assigned once each. Timing observations are separated from the tenant-based parser classification.</p>
+<p>{merged.length} unique reports. Counts follow the exported desk view. Timing observations overlap its parser classification, so ticket counts must not be summed.</p>
 <table>
   <thead><tr><th>Problem</th><th>Reports</th><th>Evidence</th></tr></thead>
   <tbody>
