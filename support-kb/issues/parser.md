@@ -2,6 +2,10 @@
 
 Report count: **379 unique reports** from support ticket #4471, as counted by the exported desk view.
 
+## Disposition
+
+The Challenge page's engineering update reports #4471 closed October 5 and this parser problem fixed by `fix(dates): parse dd/mm for eu locales`. Close as completed based on that desk update. This is not a claim that we executed production verification.
+
 ## Problem
 
 The shared parser reads numeric dates as MM/DD/YYYY for tenants whose date convention is DD/MM/YYYY. Day and month are swapped in bookings, calendar invites, and reminders.

@@ -2,7 +2,7 @@
 layout: runbook
 title: '#4471 reassessed: two date defects and unresolved timing reports'
 owner: Kacper Janus
-status: investigated
+status: partially-resolved
 reviewed: 2026-11-30
 signature: 'Kacper Janus | MEGA.dev S01E03 | #4471 reassessment'
 ---
@@ -19,6 +19,15 @@ signature: 'Kacper Janus | MEGA.dev S01E03 | #4471 reassessment'
 The original [incident page](/kb/incidents/4471) says one parser problem accounts for all the reports. The computed views below contradict that claim. File separate tickets for the parser defect, the misleading form hint, and the timing observations. The timing ticket is an investigation, not a claim that its root cause is confirmed.
 
 This reassessment uses the October 4 export. The review date records this analysis, not a refresh of the desk's data. Check new desk reports before treating these counts as current.
+
+## Engineering update, October 5
+
+The signed-in Challenge page now reports #4471 closed on October 5. The two problems have different dispositions:
+
+- Parser: fixed, `fix(dates): parse dd/mm for eu locales`. Close the parser ticket as completed.
+- Hint: won't fix, because the booking-v3 form was retired. Close the hint ticket as not planned, not as a shipped correction.
+
+This update is evidence from the desk, not a production test performed here. It does not resolve the five timing observations. Keep that investigation open until its own evidence supports closure. The report counts below remain those of the October 4 export.
 
 ## Report counts and separate tickets
 

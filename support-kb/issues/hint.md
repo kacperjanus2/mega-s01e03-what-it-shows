@@ -2,6 +2,10 @@
 
 Report count: **33 unique reports** from support ticket #4471.
 
+## Disposition
+
+The Challenge page's engineering update reports #4471 closed October 5 and this hint problem marked won't fix because the booking-v3 form was retired. Close as not planned. Retirement is not a shipped correction to the form hint.
+
 ## Problem
 
 The booking-v3 form shows MM/DD/YYYY to day-first tenants but interprets entered dates in tenant order. Following the visible instruction can save a different date from the one intended.
