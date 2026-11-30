@@ -1,6 +1,6 @@
 # Day-first tenant dates are parsed month first
 
-Report count: **379 unique reports** merged into support ticket #4471 in the October 4, 2026 export.
+Report count: **374 unique reports** merged into support ticket #4471 in the October 4, 2026 export, after removing the five timing reports into a separate investigation ticket.
 
 ## Defect
 
@@ -16,7 +16,7 @@ The shared parser reads numeric dates as month/day for day-first tenants. April 
 
 Deduplicate `reports-4471.json` by report ID, filter mergedInto === 4471, then run the supplied groupByCause with the tenant directory. Of 427 export rows, 412 IDs are unique. The supplied classifier assigns 379 to parser and 33 to hint. Of the parser group, 356 were tagged parser and 23 hint at intake. Reports span April 1 through October 4 across 11 tenants.
 
-The 379 is the supplied classification count, not a claim that every body proves this cause. R-41202, R-41209, R-41236, R-41344, and R-41620 describe timing or one-day observations that require separate follow-up. They remain included here for reconciliation, not counted a second time. A time-zone cause is not confirmed.
+The 379 is the original classifier's count before reading exceptions. R-41202, R-41209, R-41236, R-41344, and R-41620 describe timing or one-day observations and are excluded from this ticket into their own investigation. The final allocation is 374 parser, 33 hint, and 5 timing reports, totaling 412 without overlap. A time-zone cause is not confirmed.
 
 ## Reproduction to verify
 
@@ -32,6 +32,6 @@ The application itself is not supplied, so this procedure is proposed from the e
 - Preserve the intended civil date through invite and reminder generation.
 - Cover ambiguous dates and day values above twelve across affected tenant locales.
 - Verify that the separate booking-v3 hint ticket is not treated as resolved by this parser fix.
-- Investigate the five timing observations rather than treating the classifier's default as proof.
+- Track the five excluded timing observations in their separate investigation ticket rather than treating the classifier's default as proof.
 
 See the signed reassessment at `src/routes/kb/incidents/4471-reassessment/+page.svx` and its rendered copy at `rendered/kb/incidents/4471-reassessment/index.html`.

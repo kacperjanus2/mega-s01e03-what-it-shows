@@ -9,17 +9,24 @@ signature: 'Kacper Janus | MEGA.dev S01E03 | #4471 reassessment'
 
 <script>
   import CauseTable from '#lib/kb/CauseTable.svelte';
+  import ReassessmentTable from '#lib/kb/ReassessmentTable.svelte';
   import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
   import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
   import RenderStamp from '#lib/kb/RenderStamp.svelte';
   import Callout from '#lib/kb/Callout.svelte';
 </script>
 
-The original [incident page](/kb/incidents/4471) says one parser problem accounts for all the reports. The computed view below contradicts that claim. The export supports two distinct defect mechanisms. It also contains reports whose timing symptoms need investigation beyond the current classifier.
+The original [incident page](/kb/incidents/4471) says one parser problem accounts for all the reports. The computed views below contradict that claim. File separate tickets for the parser defect, the misleading form hint, and the timing observations. The timing ticket is an investigation, not a claim that its root cause is confirmed.
 
 This reassessment uses the October 4 export. The review date records this analysis, not a refresh of the desk's data. Check new desk reports before treating these counts as current.
 
 ## Report counts and separate tickets
+
+<ReassessmentTable />
+
+These are the ticket counts. Each report belongs to exactly one ticket. The timing reports are removed from the parser total rather than counted twice.
+
+### Original classifier, before reading the exceptions
 
 <CauseTable ticket={4471} />
 
@@ -29,7 +36,7 @@ The intake tag and browser locale are not reliable root-cause labels. The comput
 
 ### Parser defect
 
-The shared parser reads numeric dates month first even for tenants who write the day first. Keep a separate engineering ticket for this defect with the parser group's count above.
+The shared parser reads numeric dates month first even for tenants who write the day first. Keep a separate engineering ticket for this defect with the reassessment table's parser count, after excluding the timing reports.
 
 For example, R-41200 describes April 7 becoming July 4. R-41205 describes October 3 becoming March 10 even though intake tagged it as a hint problem and its browser locale is en-US. Its tenant, Morrow Tax, uses fr-FR and booking-v2. Tenant configuration explains the parser classification.
 
@@ -46,7 +53,7 @@ Reproduce through booking-v3 under each affected tenant locale. Enter an ambiguo
 ## Timing reports are not explained by tenant classification
 
 <Callout>
-The classifier assigns these reports to parser by tenant and channel. That assignment does not prove a month/day swap explains their bodies. Their counts remain included in the parser group, not added again as another confirmed defect.
+The original classifier assigns these reports to parser by tenant and channel. That assignment does not prove a month/day swap explains their bodies. File them separately for investigation and exclude them from the parser ticket's count.
 </Callout>
 
 | Report | What the reporter actually said | Follow-up |

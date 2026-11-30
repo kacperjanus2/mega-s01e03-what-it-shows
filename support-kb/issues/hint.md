@@ -17,7 +17,7 @@ The booking-v3 form displays MM/DD/YYYY to day-first tenants but interprets ente
 
 Deduplicate the report export by report ID, filter mergedInto === 4471, and run the supplied groupByCause with the tenant directory. The hint group has 33 reports across three tenants, received April 17 through September 22. Intake tagged 18 as hint and 15 as parser. Counting intake tags alone gives the wrong result.
 
-There are 412 unique reports overall, with 379 classified as parser. These groups do not overlap. The 15 repeated export rows are not additional reports.
+There are 412 unique reports overall. The original classifier puts 379 under parser, but five timing observations need their own investigation. Final ticket allocation is 374 parser, 33 hint, and 5 timing reports without overlap. The 15 repeated export rows are not additional reports.
 
 ## Reproduction to verify
 
