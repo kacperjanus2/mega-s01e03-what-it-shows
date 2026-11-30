@@ -16,7 +16,7 @@ These reports describe timing observations that the month/day parser explanation
 
 ## Count method
 
-Select the five IDs in `src/lib/data/desk-notes.json` from the report export after deduplicating by report ID and filtering mergedInto === 4471. Exclude them from the parser ticket. Final allocation is 374 parser, 33 hint, and 5 timing reports, totaling 412 with no overlap.
+Select the five IDs in `src/lib/data/desk-notes.json` from the report export after deduplicating by report ID and filtering mergedInto === 4471. Assign these five reports only to this investigation.
 
 The original classifier places these under parser using only tenant and channel. Its output cannot override conflicting body evidence.
 
