@@ -1,0 +1,90 @@
+---
+layout: runbook
+title: '#4471 reassessed: two date defects and unresolved timing reports'
+owner: Kacper Janus
+status: investigated
+reviewed: 2026-11-30
+signature: 'Kacper Janus | MEGA.dev S01E03 | #4471 reassessment'
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+</script>
+
+The original [incident page](/kb/incidents/4471) says one parser problem accounts for all the reports. The computed view below contradicts that claim. The export supports two distinct defect mechanisms. It also contains reports whose timing symptoms need investigation beyond the current classifier.
+
+This reassessment uses the October 4 export. The review date records this analysis, not a refresh of the desk's data. Check new desk reports before treating these counts as current.
+
+## Report counts and separate tickets
+
+<CauseTable ticket={4471} />
+
+Counts come from the supplied report export, deduplicated by report ID, and the tenant directory. Overlapping export rows are not additional reports. Repeated wording with different report IDs still counts separately.
+
+The intake tag and browser locale are not reliable root-cause labels. The computed groups use the tenant's locale, booking-form version, and reporting channel. The table shows how often intake's tags disagree.
+
+### Parser defect
+
+The shared parser reads numeric dates month first even for tenants who write the day first. Keep a separate engineering ticket for this defect with the parser group's count above.
+
+For example, R-41200 describes April 7 becoming July 4. R-41205 describes October 3 becoming March 10 even though intake tagged it as a hint problem and its browser locale is en-US. Its tenant, Morrow Tax, uses fr-FR and booking-v2. Tenant configuration explains the parser classification.
+
+Reproduce with a day-first tenant and an ambiguous date such as 07/04/2026. Verify the booked civil date survives parsing, invite generation, and reminder scheduling. Add coverage for unambiguous dates whose day is greater than twelve. No product implementation is included in this export, so these are proposed checks rather than tests already run.
+
+### Form-hint defect
+
+The booking-v3 form prints MM/DD/YYYY for day-first tenants while interpreting the entry in tenant order. Following that instruction can produce a swapped booking even if the shared parser is fixed. Keep a separate ticket for this defect with the hint group's count above.
+
+The affected form configurations belong to Alder Physio, Copper Studio, and Pale Harbour. Only their form-channel reports enter this group. Their app and email reports do not automatically share this mechanism.
+
+Reproduce through booking-v3 under each affected tenant locale. Enter an ambiguous date following the visible hint, and compare the intended date with the saved booking. The fix must make the hint and actual interpretation agree.
+
+## Timing reports are not explained by tenant classification
+
+<Callout>
+The classifier assigns these reports to parser by tenant and channel. That assignment does not prove a month/day swap explains their bodies. Their counts remain included in the parser group, not added again as another confirmed defect.
+</Callout>
+
+| Report | What the reporter actually said | Follow-up |
+| --- | --- | --- |
+| R-41202 | May 12 appeared as May 11 | Collect stored date, invite timestamp, and display zone. |
+| R-41209 | Every June booking was one day off | Collect exact examples and compare June with adjacent months. |
+| R-41236 | The invite arrived before the booking was made | Compare creation, scheduling, and delivery timestamps. This is not explicitly a one-day shift. |
+| R-41344 | Lisbon saw Tuesday and Toronto Monday for the same meeting | Compare the actual instant and local zones. Different local dates may be correct. |
+| R-41620 | October 6 appeared as Monday; the reporter had stopped reporting | Recover the full displayed date and conversion path. Silence is not proof of recovery. |
+
+The export cannot establish one shared time-zone cause for these observations. Keep them visible as unresolved evidence and collect reproduction details before merging them into a confirmed root cause.
+
+## When reports arrived versus when the desk merged them
+
+<QueueTimeline ticket={4471} />
+
+Reports were arriving in April, May, and June before any were merged into this ticket. The large early-July merge spike reflects delayed desk processing, not a sudden onset of customer impact. Later receipts continue through the end of the export.
+
+The graph distinguishes receivedAt from mergedAt. Read the receipt series when asking when customers first reported trouble, and the merge series when asking when the desk consolidated it.
+
+## Stop repeating the merge mistake
+
+The accepted [subject-only decision](/kb/decisions/0001-dedupe-by-subject) and [triage prose](/kb/triage/dedupe) conflict with the cause-based behavior in the explorer. The older pages also exceed the runbook's review-age limit. They must not silently overrule the evidence.
+
+<DedupeExplorer />
+
+Different subjects can describe the same mechanism. Identical subjects can describe different mechanisms. Unknown tenant configuration does not establish a duplicate. Matching a subject is a search aid, not enough evidence to merge.
+
+Ask the support desk and product owner to approve a replacement decision based on confirmed cause and reproduction conditions. Preserve accepted decision 0001 as historical evidence. Until then, keep uncertain reports separate for human review rather than automatically merging them by subject.
+
+As the desk continues working, review incoming reports against both confirmed defects, retain report IDs and tenant context, and update data-backed counts. Recheck the unresolved timing observations independently. A queued fix and fewer reports do not establish that either defect is resolved.
+
+## Evidence and limits
+
+- Source data: `src/lib/data/reports-4471.json`, `src/lib/data/tenants/*.json`, and `src/lib/data/desk-notes.json`.
+- Running classification: `src/lib/kb/causes.ts` and `src/lib/kb/locales.ts`.
+- Computed views: `CauseTable.svelte`, `QueueTimeline.svelte`, and `DedupeExplorer.svelte`.
+- Historical claims: the original incident, triage page, and decision 0001.
+- No current production implementation, time-zone traces, live queue, or completed fix is supplied by this export.
+
+<RenderStamp {signature} />

@@ -1,0 +1,6 @@
+.DS_Store
+*.zip
+MEGA*.html
+MEGA*_files/
+support-kb/node_modules/
+support-kb/build/
